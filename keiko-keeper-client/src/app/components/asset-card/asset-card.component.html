@@ -1,0 +1,138 @@
+<div style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+  
+    <!-- Asset Header -->
+    <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div>
+            <h2 style="margin: 0 0 8px 0;">{{ asset.name }}</h2>
+            <p style="margin: 0; color: #666;">
+                @if (asset.location) { <span>📍 {{ asset.location }}</span> }
+                @if (asset.brand) { <span style="margin-left: 12px;">🏭 {{ asset.brand }}</span> }
+                @if (asset.modelNumber) { <span style="margin-left: 12px;">#{{ asset.modelNumber }}</span> }
+            </p>
+            @if (asset.notes) {
+                <p style="margin: 8px 0 0 0; font-style: italic; color: #888;">{{ asset.notes }}</p>
+            }
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button
+                (click)="onEdit()"
+                style="background: #fff; color: #2196F3; border: 1px solid #2196F3; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                Edit
+            </button>
+            <button
+                (click)="onDelete()"
+                style="background: #fff; color: #dc3545; border: 1px solid #dc3545; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                Delete
+            </button>
+        </div>
+    </div>
+
+  <!-- Maintenance Tasks Section -->
+  <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee;">
+    
+    <!-- Section Header + Add Task Button -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h4 style="margin: 0; font-size: 15px; color: #444;">Maintenance Tasks</h4>
+      
+      @if (!showTaskForm) {
+        <button 
+          (click)="openTaskForm()"
+          style="background: #fff; color: #2196F3; border: 1px solid #2196F3; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px;">
+          + Add Task
+        </button>
+      }
+    </div>
+
+    <!-- Mini Form for Adding a Task -->
+    @if (showTaskForm) {
+      <div style="background: #f8faff; padding: 16px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #2196F3;">
+        <h5 style="margin: 0 0 12px 0; color: #1976D2; font-size: 14px;">New Maintenance Task</h5>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <label style="display: block; margin-bottom: 4px; font-size: 13px; color: #555;">Task Name *</label>
+            <input 
+              type="text" 
+              [(ngModel)]="newTask.name" 
+              placeholder="e.g., Change Filter"
+              style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
+          </div>
+          <div>
+            <label style="display: block; margin-bottom: 4px; font-size: 13px; color: #555;">Every X Months</label>
+            <input 
+              type="number" 
+              [(ngModel)]="newTask.frequencyInMonths" 
+              min="1"
+              style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button 
+            (click)="cancelTaskForm()" 
+            style="background: #f5f5f5; color: #333; border: 1px solid #ccc; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px;">
+            Cancel
+          </button>
+          <button 
+            (click)="submitTask()" 
+            style="background: #2196F3; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px;">
+            Save Task
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Task List -->
+    @if (asset.maintenanceTasks.length > 0) {
+      @for (task of asset.maintenanceTasks; track task.id) {
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px; border: 1px solid #eee;">
+          
+          <!-- LEFT SIDE: Info -->
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+              <strong style="color: #333;">{{ task.name }}</strong>
+              
+              <!-- Status Badges Logic -->
+              @if (task.status === 'Overdue') {
+                <span style="background: #ffebee; color: #c62828; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; border: 1px solid #ffcdd2;">
+                  OVERDUE ({{ task.daysRemaining * -1 }} days)
+                </span>
+              } @else if (task.status === 'DueSoon') {
+                <span style="background: #fff3e0; color: #ef6c00; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; border: 1px solid #ffe0b2;">
+                  Due Soon
+                </span>
+              } @else {
+                 <span style="background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; border: 1px solid #c8e6c9;">
+                  Good
+                </span>
+              }
+            </div>
+
+            <div style="color: #666; font-size: 13px;">
+               Next due: {{ task.nextDueDate | date:'mediumDate' }} • Every {{ task.frequencyInMonths }}mo
+            </div>
+          </div>
+          
+          <!-- RIGHT SIDE: Buttons -->
+          <div style="display: flex; gap: 8px;">
+            <!-- NEW Delete Button -->
+            <button 
+              (click)="onDeleteTask(task.id)"
+              title="Delete Task"
+              style="background: #fff; border: 1px solid #ffcdd2; color: #c62828; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 13px;">
+              ✕
+            </button>
+
+            <!-- Complete Button -->
+            <button 
+              (click)="onCompleteTask(task.id)"
+              style="background: white; border: 1px solid #4CAF50; color: #4CAF50; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px;">
+              ✓ Done
+            </button>
+          </div>
+
+        </div>
+      }
+    } @else if (!showTaskForm) {
+      <p style="color: #999; font-style: italic; font-size: 14px; margin: 0;">No maintenance tasks yet. Add one to get started.</p>
+    }
+  </div>
+</div>

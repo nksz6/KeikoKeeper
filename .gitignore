@@ -1,0 +1,48 @@
+# =========================
+# .NET / Backend
+# =========================
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+*.cache
+*.log
+.vs/
+*.db
+*.db-shm
+*.db-wal
+
+# =========================
+# Angular / Frontend
+# =========================
+node_modules/
+.angular/
+dist/
+.env
+.env.local
+
+# =========================
+# IDE / Editor
+# =========================
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Misc
+# =========================
+*.log
+npm-debug.log*

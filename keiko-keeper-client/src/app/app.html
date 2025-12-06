@@ -1,0 +1,54 @@
+<main style="padding: 2rem; font-family: sans-serif; max-width: 900px; margin: 0 auto;">
+  <!-- Header Section -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <div>
+      <h1 style="margin: 0;">{{ title() }}</h1>
+      <p style="color: #666; margin: 4px 0 0 0;">Home Maintenance Tracker</p>
+    </div>
+    <button 
+      (click)="toggleForm()"
+      style="background: #2196F3; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-size: 16px;">
+      @if (showForm) { ✕ Cancel } @else { + Add Asset }
+    </button>
+  </div>
+
+  <!-- Asset Creation Form -->
+  @if (showForm) {
+    <app-asset-form
+      [assetToEdit]="editingAsset"
+      (save)="onSaveAsset($event)"
+      (cancel)="toggleForm()">
+    </app-asset-form>
+  }
+
+  <!-- Dashboard -->
+  @if (!loading && assets.length > 0) {
+    <app-dashboard [assets]="assets"></app-dashboard>
+  }
+
+  <!-- Asset List / Loading State -->
+  @if (loading) {
+    <p>Loading assets...</p>
+  } @else if (error) {
+    <p style="color: red;">{{ error }}</p>
+  } @else if (assets.length === 0) {
+    <div style="padding: 40px; background: #f5f5f5; border-radius: 8px; text-align: center;">
+      <p style="font-size: 18px; color: #666;">No assets yet. Click "Add Asset" to get started!</p>
+    </div>
+  } @else {
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      @for (asset of assets; track asset.id) {
+        <app-asset-card
+          [asset]="asset"
+          (edit)="onEditAsset($event)"
+          (delete)="onDeleteAsset($event)"
+          (completeTask)="onCompleteTask($event)"
+          (createTask)="onCreateTask($event)"
+          (deleteTask)="onDeleteTask($event)">
+        </app-asset-card>
+      }
+    </div>
+  }
+</main>
+
+<router-outlet />

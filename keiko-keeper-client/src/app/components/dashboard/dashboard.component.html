@@ -1,0 +1,81 @@
+<div style="margin-bottom: 24px;">
+  
+  <!-- Summary Cards -->
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;">
+    
+    <!-- Overdue Card -->
+    <div style="background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); border-radius: 12px; padding: 20px; border-left: 4px solid #c62828;">
+      <div style="font-size: 32px; font-weight: bold; color: #c62828;">{{ overdueTasks.length }}</div>
+      <div style="color: #b71c1c; font-size: 14px; font-weight: 500;">Overdue</div>
+    </div>
+
+    <!-- Due Soon Card -->
+    <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-radius: 12px; padding: 20px; border-left: 4px solid #ef6c00;">
+      <div style="font-size: 32px; font-weight: bold; color: #ef6c00;">{{ dueSoonTasks.length }}</div>
+      <div style="color: #e65100; font-size: 14px; font-weight: 500;">Due Soon</div>
+    </div>
+
+    <!-- Good Card -->
+    <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 12px; padding: 20px; border-left: 4px solid #2e7d32;">
+      <div style="font-size: 32px; font-weight: bold; color: #2e7d32;">{{ goodTasks.length }}</div>
+      <div style="color: #1b5e20; font-size: 14px; font-weight: 500;">On Track</div>
+    </div>
+
+    <!-- Total Assets Card -->
+    <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 12px; padding: 20px; border-left: 4px solid #1976D2;">
+      <div style="font-size: 32px; font-weight: bold; color: #1976D2;">{{ totalAssets }}</div>
+      <div style="color: #0d47a1; font-size: 14px; font-weight: 500;">Assets</div>
+    </div>
+  </div>
+
+  <!-- Urgent Tasks List -->
+  @if (overdueTasks.length > 0 || dueSoonTasks.length > 0) {
+    <div style="background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+      <h3 style="margin: 0 0 12px 0; font-size: 16px; color: #333;">⚠️ Attention Needed</h3>
+      
+      @if (overdueTasks.length > 0) {
+        <div style="margin-bottom: 12px;">
+          <div style="font-size: 13px; font-weight: bold; color: #c62828; margin-bottom: 8px;">OVERDUE</div>
+          @for (task of overdueTasks; track task.id) {
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #ffebee; border-radius: 6px; margin-bottom: 6px;">
+              <div>
+                <strong style="color: #333;">{{ task.name }}</strong>
+                <span style="color: #666; margin-left: 8px; font-size: 13px;">on {{ getAssetName(task) }}</span>
+              </div>
+              <span style="color: #c62828; font-size: 13px; font-weight: 500;">
+                {{ task.daysRemaining * -1 }} days overdue
+              </span>
+            </div>
+          }
+        </div>
+      }
+
+      @if (dueSoonTasks.length > 0) {
+        <div>
+          <div style="font-size: 13px; font-weight: bold; color: #ef6c00; margin-bottom: 8px;">DUE SOON</div>
+          @for (task of dueSoonTasks; track task.id) {
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #fff3e0; border-radius: 6px; margin-bottom: 6px;">
+              <div>
+                <strong style="color: #333;">{{ task.name }}</strong>
+                <span style="color: #666; margin-left: 8px; font-size: 13px;">on {{ getAssetName(task) }}</span>
+              </div>
+              <span style="color: #ef6c00; font-size: 13px; font-weight: 500;">
+                @if (task.daysRemaining === 0) {
+                  Due today
+                } @else if (task.daysRemaining === 1) {
+                  Due tomorrow
+                } @else {
+                  {{ task.daysRemaining }} days left
+                }
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  } @else if (totalTasks > 0) {
+    <div style="background: #e8f5e9; border-radius: 8px; padding: 16px; text-align: center;">
+      <span style="color: #2e7d32; font-size: 15px;">✓ All tasks are on track! Nothing needs attention right now.</span>
+    </div>
+  }
+</div>

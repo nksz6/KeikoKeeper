@@ -1,0 +1,6 @@
+@KeikoKeeper.Api_HostAddress = http://localhost:5191
+
+GET {{KeikoKeeper.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

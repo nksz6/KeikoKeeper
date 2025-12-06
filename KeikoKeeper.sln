@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KeikoKeeper.Api", "KeikoKeeper.Api\KeikoKeeper.Api.csproj", "{19F3CBCA-3536-5867-AA0C-9430F8FB2CCA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{19F3CBCA-3536-5867-AA0C-9430F8FB2CCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19F3CBCA-3536-5867-AA0C-9430F8FB2CCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19F3CBCA-3536-5867-AA0C-9430F8FB2CCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19F3CBCA-3536-5867-AA0C-9430F8FB2CCA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {332ABA86-76DA-4CF8-B7C9-2B23CB2DAB54}
+	EndGlobalSection
+EndGlobal
